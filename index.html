@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mutlu Yıllar 🎄</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; background: #000; }
+body { font-family: 'Quicksand', sans-serif; color: #fff; user-select: none; cursor: pointer; }
+
+.s { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 30px 20px; text-align: center; }
+.s.act { display: flex; z-index: 2; }
+.s.lv { z-index: 1; animation: lv 1.1s forwards; }
+.s.e0, .s.e1, .s.e2, .s.e3, .s.e4 { z-index: 3; animation-duration: 1.1s; animation-fill-mode: both; animation-timing-function: cubic-bezier(.22,.8,.2,1); }
+.e0 { animation-name: e0; } .e1 { animation-name: e1; } .e2 { animation-name: e2; } .e3 { animation-name: e3; } .e4 { animation-name: e4; }
+@keyframes lv { 0%, 70% { opacity: 1; } 100% { opacity: 0; transform: scale(.94); } }
+@keyframes e0 { from { opacity: 0; transform: scale(1.3); filter: blur(16px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes e1 { from { clip-path: circle(0 at var(--cx,50%) var(--cy,50%)); } to { clip-path: circle(150% at var(--cx,50%) var(--cy,50%)); } }
+@keyframes e2 { from { transform: translateX(100%) skewX(-12deg); } to { transform: none; } }
+@keyframes e3 { from { transform: perspective(1200px) rotateY(90deg); opacity: 0; } to { transform: perspective(1200px) rotateY(0); opacity: 1; } }
+@keyframes e4 { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0 0 0 0); } }
+
+.s0 { background: radial-gradient(ellipse at top, #1b3a6b, #0b1a3a 55%, #050b1c); }
+.s1 { background: linear-gradient(160deg, #8a1235, #3b0716 60%, #1d030b); }
+.s2 { background: radial-gradient(ellipse at bottom, #166534, #052e16 60%, #021a0c); }
+.s3 { background: radial-gradient(ellipse at 50% 30%, #4a3500, #140d00 60%, #000); }
+.s4 { background: linear-gradient(160deg, #1e0b4d, #6a1b9a 55%, #e0527f); }
+
+.bs { font-family: 'Pacifico', cursive; font-size: clamp(28px, 7vw, 46px); color: #ffe9a8; text-shadow: 0 0 18px rgba(255,215,100,.7); }
+.fr { position: relative; width: min(64vw, 280px); aspect-ratio: 1; }
+.in { width: 100%; height: 100%; overflow: hidden; background: #0004; display: grid; place-items: center; font-size: 60px; }
+.in img { width: 100%; height: 100%; object-fit: cover; }
+.dc { position: absolute; z-index: 3; pointer-events: none; filter: drop-shadow(0 4px 6px #0008); animation: zip 2.4s ease-in-out infinite; }
+@keyframes zip { 50% { translate: 0 -8px; } }
+
+.s0 .in { border-radius: 50%; border: 6px solid #ffd76b; box-shadow: 0 0 0 6px #c0392b, 0 0 35px 8px #ffd76b88; }
+.s1 .fr { aspect-ratio: .85; padding: 12px 12px 48px; background: #fff; rotate: -4deg; box-shadow: 0 15px 40px #000a; }
+.s1 .in { border-radius: 2px; }
+.s2 .fr { aspect-ratio: .85; }
+.s2 .in { border-radius: 999px 999px 18px 18px; border: 6px solid #f5d98b; }
+.s2 .fr::before { content: ""; position: absolute; inset: -14px; border: 6px dotted #ffd93b; border-radius: 999px 999px 26px 26px; animation: bl 1s infinite alternate; }
+@keyframes bl { from { border-color: #ff5252; filter: drop-shadow(0 0 6px #ff5252); } to { border-color: #ffe14d; filter: drop-shadow(0 0 8px #ffe14d); } }
+.s3 .in { border-radius: 22px; border: 4px solid #ffd76b; box-shadow: 0 0 0 8px #000, 0 0 0 11px #ffd76b, 0 0 60px #ffd76baa; }
+.s4 .fr { padding: 7px; border-radius: 50%; background: conic-gradient(from var(--a), #ff6ec7, #7873f5, #4ade80, #fde047, #ff6ec7); animation: sp 4s linear infinite; box-shadow: 0 0 40px #ff6ec788; }
+@keyframes sp { to { --a: 360deg; } }
+.s4 .in { border-radius: 50%; border: 4px solid #1e0b4d; }
+
+.sz { width: min(88vw, 440px); padding: 16px 18px; border-radius: 20px; background: #ffffff1a; border: 1px solid #ffffff40; backdrop-filter: blur(6px); box-shadow: 0 8px 30px #0006; font-size: clamp(17px, 4.4vw, 22px); font-weight: 700; line-height: 1.5; }
+.s.act .bs { animation: up .9s .4s both; }
+.s.act .fr { animation: pop .9s .5s both cubic-bezier(.3,1.4,.5,1); }
+.s.act .s4 .fr { animation: sp 4s linear infinite; }
+.s.act .sz { animation: up .9s .8s both; }
+@keyframes up { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+@keyframes pop { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+
+#kar { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+#nk { position: fixed; bottom: calc(14px + env(safe-area-inset-bottom)); left: 0; right: 0; z-index: 11; display: flex; justify-content: center; gap: 9px; pointer-events: none; }
+#nk i { width: 9px; height: 9px; border-radius: 50%; background: #fff5; transition: .4s; }
+#nk i.on { background: #ffd76b; width: 26px; border-radius: 6px; }
+#ip { position: fixed; top: calc(12px + env(safe-area-inset-top)); width: 100%; text-align: center; z-index: 11; font-size: 13px; opacity: .7; pointer-events: none; transition: opacity .5s; }
+</style>
+</head>
+<body>
+<div id="ip">✨ Ekrana dokun ✨</div>
+<canvas id="kar"></canvas>
+<div id="nk"></div>
+
+<script>
+/* ====== BURAYI DÜZENLE: başlıklar ve sözler ====== */
+const SAYFALAR = [
+  { baslik: "Mutlu Yıllar Nazlımm🎄", soz: "Güzel gözlüm. Sen benim en güzel yılbaşı hediyemsin. 🎁",
+    dekor: [["🎅","top:-44px;left:-22px;font-size:76px;rotate:-18deg"],["⭐","top:-18px;right:-10px;font-size:40px"],["🎄","bottom:-10px;right:-26px;font-size:56px"],["❤️","bottom:-8px;left:-14px;font-size:36px"]] },
+  { baslik: "Sevgilim ❤️", soz: "Bu kadar kısa sürede hayatıma nasıl bu kadar etki ettiğini anlamadım. Güneş gibi doğdun hayatıma   ☀️",
+    dekor: [["🎅","top:-34px;left:-14px;font-size:64px;rotate:-14deg"],["💕","top:30%;right:-26px;font-size:38px"],["🎁","bottom:6px;right:-10px;font-size:44px"],["❄️","top:8px;right:12px;font-size:30px"]] },
+  { baslik: "Dilek Zamanı 🌲", soz: "Bütün dileklerim sende bitiyor. Yılbaşı gecesi dileğim hep aynı: Sen. 🌠",
+    dekor: [["🌟","top:-40px;left:50%;margin-left:-22px;font-size:44px"],["🎁","bottom:-14px;left:-24px;font-size:44px"],["🔔","bottom:-8px;right:-20px;font-size:40px"]] },
+  { baslik: "Yeni Yıl ✨", soz: "Tek isteğim ömrümün geri kalanında her yeni yıla seninle girmek. 🥂",
+    dekor: [["🎆","top:-34px;left:-30px;font-size:52px"],["🎇","top:-30px;right:-30px;font-size:52px"],["🥂","bottom:-18px;left:50%;margin-left:-22px;font-size:46px"]] },
+  { baslik: "2027 Bizimle 🎆", soz: "Yeni yılda da geçtiğimiz yıl gibi hiç tartışmayız umarım :). Hep mutlu olalım sevgilim. Seni her şeyden çok seviyorum. İyi ki hayatımdasın. Bu arada yeni yılda biraz fotoğraf çekinelim gelecek yılın sitesinde her sayfada ikimizin fotoğrafı olsun.   🥰",
+    dekor: [["🎅","top:-40px;left:-16px;font-size:68px;rotate:-16deg"],["💖","top:12%;right:-22px;font-size:38px"],["⛄","bottom:-8px;right:-22px;font-size:48px"],["🎄","bottom:-6px;left:-22px;font-size:46px"]] }
+];
+const FOTO = i => "foto" + (i + 1) + ".jpeg";   // foto1.jpg ... foto5.jpg
+/* ================================================ */
+
+const N = SAYFALAR.length, nk = document.getElementById('nk');
+SAYFALAR.forEach((p, i) => {
+  const s = document.createElement('div');
+  s.className = 's s' + i;
+  s.innerHTML = `<div class="bs">${p.baslik}</div>
+    <div class="fr"><div class="in"><img src="${FOTO(i)}" alt="" onerror="this.parentNode.textContent='💝'"></div>
+    ${p.dekor.map(d => `<span class="dc" style="${d[1]};animation-delay:${(Math.random()*1.5).toFixed(1)}s">${d[0]}</span>`).join('')}</div>
+    <div class="sz">${p.soz}</div>`;
+  document.body.insertBefore(s, document.getElementById('kar'));
+  nk.appendChild(document.createElement('i'));
+});
+const sl = [...document.querySelectorAll('.s')], dots = [...nk.children];
+let cur = 0, busy = false;
+sl[0].classList.add('act', 'e0'); dots[0].classList.add('on');
+setTimeout(() => sl[0].classList.remove('e0'), 1200);
+
+/* Parçacıklar: her sayfada farklı */
+const MOD = [
+  { ch: ['❄'], yon: 1, col: '#fff' }, { ch: ['❤','💕'], yon: -1 }, { ch: ['✦','✧'], yon: 1, col: '#ffe08a' },
+  { ch: ['✨','•'], yon: -1, col: '#ffd76b' }, { ch: ['⭐','✦','❄'], yon: 1, col: '#fff' }
+];
+const c = document.getElementById('kar'), ctx = c.getContext('2d');
+let W, H, P = [];
+const boyut = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+addEventListener('resize', boyut); boyut();
+function tohum(m) {
+  P = Array.from({ length: 55 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 14 + 8, v: Math.random() + .5, s: Math.random() * 6.3, ch: MOD[m].ch[Math.floor(Math.random() * MOD[m].ch.length)] }));
+}
+tohum(0);
+(function ciz() {
+  const m = MOD[cur % MOD.length]; ctx.clearRect(0, 0, W, H); ctx.textAlign = 'center';
+  for (const p of P) {
+    p.y += p.v * m.yon; p.s += .015; p.x += Math.sin(p.s) * .6;
+    if (m.yon > 0 && p.y > H + 20) p.y = -20;
+    if (m.yon < 0 && p.y < -20) p.y = H + 20;
+    ctx.globalAlpha = .55 + Math.sin(p.s * 3) * .3; ctx.fillStyle = m.col || '#fff';
+    ctx.font = p.r + 'px sans-serif'; ctx.fillText(p.ch, p.x, p.y);
+  }
+  requestAnimationFrame(ciz);
+})();
+
+/* Tıklayınca sonraki sayfa */
+document.body.addEventListener('click', e => {
+  if (busy) return; busy = true;
+  document.getElementById('ip').style.opacity = 0;
+  const n = (cur + 1) % N, prev = sl[cur], nxt = sl[n];
+  nxt.style.setProperty('--cx', e.clientX + 'px'); nxt.style.setProperty('--cy', e.clientY + 'px');
+  prev.classList.add('lv'); nxt.classList.add('act', 'e' + (n % 5));
+  dots[cur].classList.remove('on'); dots[n].classList.add('on');
+  tohum(n % MOD.length); cur = n;
+  setTimeout(() => {
+    prev.classList.remove('act', 'lv'); nxt.classList.remove('e' + (n % 5)); busy = false;
+  }, 1150);
+});
+</script>
+</body>
+</html>
